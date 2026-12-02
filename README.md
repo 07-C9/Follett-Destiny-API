@@ -2,7 +2,7 @@
 
 Python scripts for working with the Follett Destiny API. Follett's own API docs are pretty thin and mostly locked behind their community portal login now, so hopefully this is useful if you're trying to figure it out.
 
-I originally built these to fix a serial number problem. We had a few hundred devices in Destiny where the serials got a leading zero prepended during data entry (probably an Excel thing). Serials in Destiny didn't match our device management system, and Destiny's UI doesn't support bulk editing item fields, so the API was the only option. I spent a few weeks figuring it out through trial and error, including brute-forcing patron data out of the API since there's no endpoint to just list them all.
+I originally built these to fix a serial number problem. We had a few hundred devices in Destiny where the serials got a leading zero prepended during data entry (probably an Excel thing). Serials in Destiny didn't match our device management system, and Destiny's UI doesn't support bulk editing item fields, so the API was the only option. I spent a few weeks figuring it out through trial and error, including working out how to pull our own patron records from the API since there's no endpoint to just list them all.
 
 ## Scripts
 
@@ -10,7 +10,7 @@ I originally built these to fix a serial number problem. We had a few hundred de
 
 **export_items.py** - Exports all items of a given resource type to CSV. Pulls GUID, Site ID, Serial Number, Barcode, and Condition. You'll probably want to run this first to see what you're working with.
 
-**fetch_patrons_async.py** - The Destiny API doesn't have a "list all patrons" endpoint, so this brute-forces it by hitting `/patrons/{id}` for every ID in a numeric range (e.g., 100000 to 200000) using async requests. Filters for staff patrons and dumps the results to CSV. Takes a while but there's no other way to get a full patron list out.
+**fetch_patrons_async.py** - The Destiny API doesn't have a "list all patrons" endpoint, so this script requests `/patrons/{id}` for every ID in a numeric range (e.g., 100000 to 200000) using async requests. Filters for staff patrons and dumps the results to CSV. Takes a while but there's no other way to get a full patron list out.
 
 **mass_update.py** - The final version of the bulk updater. Reads items from a CSV, fetches current data for each from the API, updates the Serial Number and Custodian fields if they differ, and logs results. Has a confirmation step and skip-if-already-correct logic so you can safely re-run it.
 
